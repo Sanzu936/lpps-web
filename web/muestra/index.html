@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halo · Lámparas hechas a mano (web de muestra de LPPS)</title>
+<meta name="description" content="Halo es una marca ficticia de lámparas hechas a mano. Esta web es una muestra hecha por LPPS: no es un cliente.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#120D09">
+<meta property="og:title" content="Halo · web de muestra de LPPS">
+<meta property="og:description" content="Marca ficticia de lámparas hechas a mano. Ejemplo · no es un cliente.">
+<meta property="og:image" content="https://lppstech.com/muestra/img/og.jpg">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Instrument Serif";src:url(fonts/serif.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/serif-it.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/sans.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+:root{
+  --noche:#120D09;--noche-2:#1C1510;--noche-3:#271D16;--crema:#EFE4D2;--crema-2:#CDBFA9;--laton:#C9A46A;--gris:#A08F78;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;
+  --g:clamp(18px,4vw,64px);--sale:cubic-bezier(.16,1,.3,1)
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--noche);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--noche);color:var(--crema);font-family:var(--sans);font-size:clamp(1rem,.96rem + .2vw,1.125rem);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,figure{margin:0}ul,ol{padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--laton);outline-offset:3px}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.015em}
+em{font-style:italic;font-family:var(--serif)}
+.etq{font-size:.8125rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gris);font-weight:500}
+
+/* aviso de muestra (fijo) */
+.aviso{position:fixed;z-index:50;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgb(18 13 9/.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgb(239 228 210/.12),0 12px 30px rgb(0 0 0/.4);font-family:"Segoe UI",system-ui,sans-serif;white-space:nowrap}
+.aviso .ej{background:#FFB547;color:#2a1a00;border-radius:999px;padding:7px 12px;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.aviso a{color:var(--crema);font-size:.875rem;font-weight:600;text-decoration:none;padding:7px 12px;border-radius:999px}
+.aviso a:hover{background:rgb(239 228 210/.1)}
+.captura .aviso{display:none}
+
+/* barra */
+.nav{position:absolute;z-index:10;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:26px var(--g)}
+.logo{font-family:var(--serif);font-size:1.9rem;letter-spacing:.32em;text-decoration:none;line-height:1}
+.nav ul{display:flex;gap:34px;font-size:.9375rem}
+.nav ul a{text-decoration:none;opacity:.82;position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--laton);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--sale)}
+.nav ul a:hover{opacity:1}.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .bolsa{font-size:.9375rem;text-decoration:none;border:1px solid rgb(239 228 210/.35);border-radius:999px;padding:9px 18px}
+@media (max-width:860px){.nav ul{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(18 13 9/.85),rgb(18 13 9/.2) 55%,transparent),linear-gradient(0deg,var(--noche),transparent 35%)}
+.hero-in{padding:0 var(--g) clamp(64px,9vw,120px);max-width:1100px}
+.hero .etq{margin-bottom:22px;display:block}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.6rem,10.5vw,11rem);line-height:.88;letter-spacing:-.03em}
+.hero h1 em{color:var(--laton)}
+.hero p{max-width:36ch;margin-top:28px;font-size:clamp(1.0625rem,1rem + .35vw,1.3rem);color:var(--crema-2)}
+.botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.b{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:1rem;transition:transform .2s var(--sale),background-color .3s,color .3s}
+.b:active{transform:scale(.97)}
+.b-1{background:var(--crema);color:var(--noche)}.b-1:hover{background:var(--laton)}
+.b-2{box-shadow:inset 0 0 0 1px rgb(239 228 210/.4)}.b-2:hover{box-shadow:inset 0 0 0 1px var(--laton);color:var(--laton)}
+
+/* colección */
+.seccion{padding:clamp(96px,13vw,190px) var(--g)}
+.cab{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;margin-bottom:clamp(44px,6vw,80px)}
+.cab h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,6.4vw,6.6rem);line-height:.95;letter-spacing:-.02em;max-width:13ch}
+.cab p{max-width:30ch;color:var(--crema-2)}
+.coleccion{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,1.6vw,24px)}
+.pieza{position:relative;grid-column:span 4;text-decoration:none}
+.pieza:nth-child(1){grid-column:1/6;grid-row:span 2}
+.pieza:nth-child(2){grid-column:6/9;margin-top:clamp(40px,8vw,140px)}
+.pieza:nth-child(3){grid-column:9/13}
+.pieza:nth-child(4){grid-column:6/9}
+.pieza:nth-child(5){grid-column:9/13}
+.pieza .foto{position:relative;overflow:hidden;border-radius:4px;background:var(--noche-2)}
+.pieza img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:brightness(.78) saturate(.9);transform:scale(1.02);transition:filter .9s var(--sale),transform 1.2s var(--sale)}
+.pieza:hover img,.pieza:focus-visible img{filter:brightness(1.05) saturate(1.05);transform:scale(1.06)}
+.pieza .foto::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 45%,rgb(255 180 100/.0),transparent);transition:background .9s}
+.pieza:hover .foto::after{background:radial-gradient(60% 45% at 50% 45%,rgb(255 180 100/.16),transparent)}
+.pieza .pie-p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:14px;border-top:1px solid rgb(239 228 210/.14);margin-top:14px}
+.pieza h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,2.6vw,2.6rem);line-height:1}
+.pieza:hover h3{font-style:italic}
+.pieza .tipo{color:var(--gris);font-size:.875rem;text-align:right}
+@media (max-width:860px){
+  .coleccion{grid-template-columns:1fr 1fr}
+  .pieza,.pieza:nth-child(n){grid-column:auto;grid-row:auto;margin-top:0}
+  .pieza:nth-child(1){grid-column:1/-1}
+  .pieza:nth-child(2),.pieza:nth-child(4){margin-top:48px}
+  .cab{grid-template-columns:1fr}
+}
+
+/* detalle */
+.detalle{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,110px);align-items:start;background:var(--noche-2)}
+.detalle .grande{position:sticky;top:5vh;overflow:hidden;border-radius:4px}
+.detalle .grande img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.detalle .halo-luz{position:absolute;inset:0;background:radial-gradient(28% 22% at var(--lx,50%) var(--ly,52%),rgb(255 190 120/.22),transparent 70%);mix-blend-mode:screen;pointer-events:none}
+.ficha{padding-top:clamp(0px,6vw,80px)}
+.ficha h2{font-family:var(--serif);font-weight:400;font-size:clamp(4rem,11vw,10rem);line-height:.85;letter-spacing:-.03em}
+.ficha h2 em{color:var(--laton)}
+.ficha .tipo{margin:18px 0 30px;color:var(--gris)}
+.ficha p.txt{max-width:38ch;font-size:clamp(1.0625rem,1rem + .3vw,1.25rem);color:var(--crema-2)}
+.datos{margin-top:48px;border-top:1px solid rgb(239 228 210/.14)}
+.datos li{display:grid;grid-template-columns:9rem 1fr;gap:16px;padding:18px 0;border-bottom:1px solid rgb(239 228 210/.14)}
+.datos li span:first-child{color:var(--gris);font-size:.875rem;letter-spacing:.14em;text-transform:uppercase;padding-top:3px}
+.datos li span:last-child{font-family:var(--serif);font-size:1.5rem;line-height:1.2}
+.acabados{display:flex;gap:10px;margin-top:36px;align-items:center}
+.acabados button{width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;box-shadow:0 0 0 1px rgb(239 228 210/.25);transition:box-shadow .3s,transform .2s}
+.acabados button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--noche-2),0 0 0 3px var(--laton)}
+.acabados button:active{transform:scale(.92)}
+.acabados .n{margin-left:8px;color:var(--crema-2);font-size:.9375rem}
+@media (max-width:860px){.detalle{grid-template-columns:1fr}.detalle .grande{position:relative;top:0}}
+
+/* taller */
+.taller-cab h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,7vw,7.4rem);line-height:.92;letter-spacing:-.02em;max-width:12ch}
+.taller-cab h2 em{color:var(--laton)}
+.taller-cab p{max-width:42ch;margin-top:26px;color:var(--crema-2)}
+.pasos{margin-top:clamp(56px,8vw,110px);display:grid;gap:clamp(56px,8vw,120px)}
+.paso{display:grid;grid-template-columns:auto 1fr 1.1fr;gap:clamp(20px,4vw,64px);align-items:center}
+.paso:nth-child(even){grid-template-columns:auto 1.1fr 1fr}
+.paso:nth-child(even) .img{order:2}
+.paso .num{font-family:var(--serif);font-size:clamp(3rem,5vw,5rem);color:var(--laton);line-height:1;font-style:italic;align-self:start}
+.paso h3{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4vw,3.6rem);line-height:1;margin-bottom:16px}
+.paso p{max-width:34ch;color:var(--crema-2)}
+.paso .img{overflow:hidden;border-radius:4px}
+.paso .img img{width:100%;aspect-ratio:3/2;object-fit:cover;transform:scale(1.08)}
+.materiales{margin-top:clamp(80px,10vw,150px);display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgb(239 228 210/.14)}
+.materiales li{padding:32px 28px 8px 0}
+.materiales li+li{padding-left:28px;border-left:1px solid rgb(239 228 210/.14)}
+.materiales b{display:block;font-family:var(--serif);font-weight:400;font-size:2.2rem;line-height:1;margin-bottom:12px}
+.materiales span{color:var(--crema-2)}
+@media (max-width:860px){
+  .paso,.paso:nth-child(even){grid-template-columns:1fr}
+  .paso:nth-child(even) .img{order:0}
+  .materiales{grid-template-columns:1fr}
+  .materiales li+li{padding-left:0;border-left:0;border-top:1px solid rgb(239 228 210/.14)}
+}
+
+/* pie */
+.pie{padding:clamp(96px,12vw,170px) var(--g) 90px;background:var(--noche);position:relative;overflow:hidden}
+.pie .frase{font-family:var(--serif);font-size:clamp(2.4rem,5.4vw,5.4rem);line-height:1;max-width:16ch;letter-spacing:-.02em}
+.pie .frase em{color:var(--laton)}
+.pie .botones{margin-top:36px}
+.pie .marca{font-family:var(--serif);font-size:clamp(6rem,30vw,30rem);line-height:.8;letter-spacing:.06em;color:var(--noche-3);margin:clamp(60px,8vw,110px) 0 24px;user-select:none;white-space:nowrap}
+.pie .legal{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;color:var(--gris);font-size:.875rem;border-top:1px solid rgb(239 228 210/.12);padding-top:22px}
+
+/* revelados */
+.js .sube{opacity:0;transform:translateY(28px)}
+@media (prefers-reduced-motion:reduce){.js .sube{opacity:1;transform:none}.pieza img{transition:none}}
+</style>
+<script>document.documentElement.classList.add('js');if(/[?&]captura/.test(location.search))document.documentElement.classList.add('captura')</script>
+</head>
+<body>
+<div class="aviso"><span class="ej">Ejemplo · no es un cliente</span><a href="../">← Volver a LPPS</a></div>
+
+<header class="nav">
+  <a class="logo" href="#inicio" aria-label="Halo, inicio">HALO</a>
+  <nav aria-label="Halo"><ul><li><a href="#coleccion">Colección</a></li><li><a href="#gota">La Gota</a></li><li><a href="#taller">Taller</a></li><li><a href="#materiales">Materiales</a></li></ul></nav>
+  <a class="bolsa" href="#coleccion">Ver piezas</a>
+</header>
+
+<main id="inicio">
+<section class="hero" aria-labelledby="h-hero">
+  <!-- [IA PENDIENTE: vídeo del hero con veo-3.1-fast (8 s, ≈ 0,80 $). Mientras tanto: render de Blender de la Gota encendiéndose en bucle] -->
+  <img class="poster" src="img/gota-poster.webp" width="1280" height="720" alt="" fetchpriority="high">
+  <video autoplay muted loop playsinline preload="metadata" poster="img/gota-poster.webp" aria-hidden="true"><source src="img/gota.mp4" type="video/mp4"></video>
+  <div class="hero-in">
+    <h1 id="h-hero">Luz soplada <em>a mano.</em></h1>
+    <p>Vidrio, latón y papel, trabajados uno a uno en un taller pequeño. Ninguna lámpara sale igual que la anterior.</p>
+    <div class="botones"><a class="b b-1" href="#coleccion">Ver la colección</a><a class="b b-2" href="#taller">Cómo se hacen</a></div>
+  </div>
+</section>
+
+<section class="seccion" id="coleccion" aria-labelledby="h-col">
+  <div class="cab">
+    <h2 id="h-col" class="sube">Cinco piezas. Ninguna <em>repetida.</em></h2>
+    <p class="sube">Colgantes y de sobremesa. Cada una lleva el nombre de la forma que tiene su luz.</p>
+  </div>
+  <!-- [IA PENDIENTE: 6 fotos de lámparas con nano-banana (6 × 0,075 $). Mientras tanto: lámparas modeladas y renderizadas en Blender] -->
+  <div class="coleccion">
+    <a class="pieza sube" href="#gota"><div class="foto"><img src="img/gota.webp" width="1000" height="1250" alt="Lámpara colgante Gota, de vidrio soplado ámbar, encendida" loading="lazy" decoding="async"></div><div class="pie-p"><h3>Gota</h3><span class="tipo">Colgante · vidrio soplado</span></div></a>
+    <a class="pieza sube" href="#taller"><div class="foto"><img src="img/faro.webp" width="1000" height="1250" alt="Lámpara de sobremesa Faro, con pantalla de papel y pie de latón" loading="lazy" decoding="async"></div><div class="pie-p"><h3>Faro</h3><span class="tipo">Sobremesa · papel y latón</span></div></a>
+    <a class="pieza sube" href="#taller"><div class="foto"><img src="img/orbe.webp" width="1000" height="1250" alt="Lámpara Orbe, esfera de vidrio ahumado sobre peana de latón" loading="lazy" decoding="async"></div><div class="pie-p"><h3>Orbe</h3><span class="tipo">Sobremesa · vidrio humo</span></div></a>
+    <a class="pieza sube" href="#taller"><div class="foto"><img src="img/cupula.webp" width="1000" height="1250" alt="Lámpara colgante Cúpula, de latón cepillado" loading="lazy" decoding="async"></div><div class="pie-p"><h3>Cúpula</h3><span class="tipo">Colgante · latón cepillado</span></div></a>
+    <a class="pieza sube" href="#materiales"><div class="foto"><img src="img/duna.webp" width="1000" height="1250" alt="Farol Duna, de papel plisado sobre base de latón" loading="lazy" decoding="async"></div><div class="pie-p"><h3>Duna</h3><span class="tipo">Sobremesa · papel plisado</span></div></a>
+  </div>
+</section>
+
+<section class="seccion detalle" id="gota" aria-labelledby="h-gota">
+  <figure class="grande"><img src="img/gota.webp" width="1000" height="1250" alt="La Gota encendida: el vidrio ámbar deja ver la bombilla dentro" loading="lazy" decoding="async"><span class="halo-luz" aria-hidden="true"></span></figure>
+  <div class="ficha">
+    <span class="etq">La pieza</span>
+    <h2 id="h-gota" class="sube">La <em>Gota</em></h2>
+    <p class="tipo">Colgante de vidrio soplado</p>
+    <p class="txt sube">Una burbuja de vidrio recogida al rojo y soplada al aire, sin molde. La luz se queda dentro y sale templada, del color de la miel.</p>
+    <ul class="datos sube">
+      <li><span>Vidrio</span><span>Soplado a pulmón, ámbar</span></li>
+      <li><span>Casquillo</span><span>Latón torneado a mano</span></li>
+      <li><span>Cable</span><span>Textil negro</span></li>
+      <li><span>Luz</span><span>Cálida, para colgar baja</span></li>
+    </ul>
+    <div class="acabados" role="group" aria-label="Color del vidrio">
+      <button type="button" aria-pressed="true" style="background:#a86a2c" data-n="Ámbar" aria-label="Ámbar"></button>
+      <button type="button" aria-pressed="false" style="background:#7d7872" data-n="Humo" aria-label="Humo"></button>
+      <button type="button" aria-pressed="false" style="background:#d9d2c4" data-n="Claro" aria-label="Claro"></button>
+      <span class="n" aria-live="polite">Ámbar</span>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="taller" aria-labelledby="h-taller">
+  <div class="taller-cab">
+    <span class="etq">El taller</span>
+    <h2 id="h-taller" class="sube">Del fuego <em>a tu mesa.</em></h2>
+    <p class="sube">Cuatro manos, un horno y mucha paciencia. Así se hace cada lámpara.</p>
+  </div>
+  <ol class="pasos">
+    <li class="paso sube"><span class="num">01</span><div><h3>Soplado</h3><p>El vidrio se recoge al rojo de la caña y se sopla al aire. Sin molde: la forma la decide el pulso.</p></div><div class="img"><img src="img/det-vidrio.webp" width="900" height="600" alt="Detalle del vidrio soplado de la Gota" loading="lazy" decoding="async"></div></li>
+    <li class="paso sube"><span class="num">02</span><div><h3>Torneado</h3><p>Pies, casquillos y peanas se tornean en latón macizo y se cepillan a mano hasta que la luz resbala.</p></div><div class="img"><img src="img/det-laton.webp" width="900" height="600" alt="Detalle del pie de latón torneado" loading="lazy" decoding="async"></div></li>
+    <li class="paso sube"><span class="num">03</span><div><h3>Plegado</h3><p>El papel se pliega en seco, pliegue a pliegue, para que filtre la luz sin esconderla.</p></div><div class="img"><img src="img/det-papel.webp" width="900" height="600" alt="Detalle del papel plisado del farol Duna" loading="lazy" decoding="async"></div></li>
+    <li class="paso sube"><span class="num">04</span><div><h3>Montaje</h3><p>Cada lámpara se monta, se enciende y se mira despacio antes de salir del taller.</p></div><div class="img"><img src="img/det-orbe.webp" width="900" height="600" alt="El Orbe encendido sobre la mesa del taller" loading="lazy" decoding="async"></div></li>
+  </ol>
+  <ul class="materiales" id="materiales" aria-label="Materiales">
+    <li class="sube"><b>Vidrio</b><span>Soplado, ámbar, humo o claro. Cada burbuja es única.</span></li>
+    <li class="sube"><b>Latón</b><span>Macizo, torneado y cepillado. Con los años coge pátina.</span></li>
+    <li class="sube"><b>Papel</b><span>Plegado a mano. Filtra la luz y la vuelve suave.</span></li>
+  </ul>
+</section>
+</main>
+
+<footer class="pie">
+  <p class="frase sube">Una lámpara se elige <em>encendida.</em></p>
+  <div class="botones"><a class="b b-1" href="#coleccion">Ver la colección</a></div>
+  <p class="marca" aria-hidden="true">HALO</p>
+  <div class="legal"><span>Halo es una marca ficticia. Esta web es una muestra hecha por LPPS.</span><a href="../">Volver a LPPS</a></div>
+</footer>
+
+<script src="../js/vendor/gsap.min.js" defer></script>
+<script src="../js/vendor/ScrollTrigger.min.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded',function(){
+  var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cap=document.documentElement.classList.contains('captura');
+  // acabados de la Gota
+  var bs=document.querySelectorAll('.acabados button'),n=document.querySelector('.acabados .n'),img=document.querySelector('.detalle .grande img');
+  var filtros={'Ámbar':'none','Humo':'saturate(.15) brightness(.9)','Claro':'saturate(.35) brightness(1.15)'};
+  bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});n.textContent=b.dataset.n;img.style.filter=filtros[b.dataset.n];img.style.transition='filter .8s'})});
+  // la luz sigue al ratón sobre la Gota
+  var g=document.querySelector('.detalle .grande');
+  g.addEventListener('pointermove',function(e){var r=g.getBoundingClientRect();g.style.setProperty('--lx',((e.clientX-r.left)/r.width*100)+'%');g.style.setProperty('--ly',((e.clientY-r.top)/r.height*100)+'%')});
+  if(!window.gsap||red||cap){document.querySelectorAll('.sube').forEach(function(e){e.style.opacity=1;e.style.transform='none'});return}
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.from('.hero h1,.hero p,.hero .botones',{y:40,opacity:0,duration:1.4,ease:'expo.out',stagger:.12,delay:.2});
+  ScrollTrigger.batch('.sube',{start:'top 88%',once:true,onEnter:function(b){gsap.to(b,{opacity:1,y:0,duration:1.1,ease:'expo.out',stagger:.09})}});
+  document.querySelectorAll('.paso .img img').forEach(function(i){gsap.to(i,{scale:1,ease:'none',scrollTrigger:{trigger:i,start:'top bottom',end:'bottom top',scrub:true}})});
+  gsap.fromTo('.pie .marca',{letterSpacing:'.3em'},{letterSpacing:'.06em',ease:'none',scrollTrigger:{trigger:'.pie',start:'top bottom',end:'bottom bottom',scrub:true}});
+});
+</script>
+</body>
+</html>
