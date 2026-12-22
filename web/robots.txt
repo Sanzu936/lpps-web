@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /muestra/
+Sitemap: https://lppstech.com/sitemap.xml

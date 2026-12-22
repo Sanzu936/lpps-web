@@ -1,5 +1,9 @@
 # LPPS · lppstech.com
 
+**Web publicada (desde el 22-12-2026):** la versión de `web/` (HTML, CSS y JS ya generados; se edita en el proyecto webs-3d, `clientes/lpps-tech/fuente/`). `npm run build` la junta con las muestras de `/trabajos/` en `out/`, y Cloudflare la publica al subir a `main`. Aviso legal y privacidad siguen ocultos hasta tener los datos del titular.
+
+**Volver a la web anterior:** revertir ese commit. Su código (Next.js) sigue en `src/` y se compila con `npm run build:anterior`. Lo que viene debajo es de esa versión.
+
 Web de LPPS: una sola página (con transición 3D, scroll horizontal, mockups y antes/después) y tres páginas legales. Next.js con exportación estática: el resultado es HTML, CSS y JS que se sube a cualquier hosting.
 
 ## Ejecutar en local
